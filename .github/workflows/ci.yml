@@ -31,3 +31,39 @@ jobs:
         run: go get -u ./... && go mod tidy
       - run: go build ./...
       - run: go test ./...
+
+  server:
+    name: Server, GUI and installer
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache-dependency-path: server/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: server/web/package-lock.json
+      - name: Build the GUI
+        working-directory: server/web
+        run: npm ci && npm run build
+      - name: GUI build matches the committed copy
+        run: git diff --exit-code -- server/internal/webdist/dist || (echo "Run make web and commit the result" && exit 1)
+      - name: Use latest dependencies (weekly run only)
+        if: github.event_name == 'schedule'
+        working-directory: server
+        run: go get -u ./... && go mod tidy
+      - name: Vet and test
+        working-directory: server
+        run: go vet ./... && go test ./...
+      - name: Lint the installer
+        run: shellcheck -S warning deploy/install.sh
+      - name: Build a release tarball
+        run: make dist VERSION=ci-${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: librearca-linux-amd64
+          path: dist/*.tar.gz*
+          retention-days: 14

@@ -1,0 +1,47 @@
+[Unit]
+Description=LibreArca Microsoft 365 backup server
+Documentation=https://github.com/sudoalex-zombie/corso
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=librearca
+Group=librearca
+EnvironmentFile=-/etc/librearca/librearca.env
+ExecStart=/opt/librearca/bin/librearca serve
+# "Apply and restart" in the GUI exits with 75; systemd starts it again.
+Restart=always
+RestartSec=3
+TimeoutStopSec=90
+KillMode=mixed
+LimitNOFILE=65536
+
+# Hardening. Backups only need the network and their own directories.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+ProtectClock=true
+ProtectHostname=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+RestrictNamespaces=true
+LockPersonality=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+CapabilityBoundingSet=
+SystemCallArchitectures=native
+UMask=0027
+ReadWritePaths=/var/lib/librearca /var/log/librearca /etc/librearca
+# A local-folder repository outside these paths needs its own line, added with
+#   sudo systemctl edit librearca
+#   [Service]
+#   ReadWritePaths=/mnt/backups
+
+[Install]
+WantedBy=multi-user.target

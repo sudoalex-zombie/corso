@@ -29,3 +29,4 @@ testlog/
 /bin
 /docker/bin
 /website/dist
+/dist/

@@ -47,6 +47,7 @@ var generalKeys = map[string]string{
 	"bundle.s3_repo":            "", // repo id whose bucket holds bundles; "" = first S3 repo
 	"secret.warn_days":          "30",
 	"display.name":              "",
+	"engine.fetch_parallelism":  "", // empty = engine default
 }
 
 type settingsView struct {
@@ -119,6 +120,13 @@ func validateGeneral(k, v string) error {
 		if v != "off" {
 			if err := sched.Validate(v); err != nil {
 				return fmt.Errorf("%s: %w", k, err)
+			}
+		}
+	case "engine.fetch_parallelism":
+		if v != "" {
+			n, err := strconv.Atoi(v)
+			if err != nil || n < 1 || n > 16 {
+				return errors.New("fetch parallelism must be empty (default) or 1 to 16")
 			}
 		}
 	case "bundle.s3_repo":

@@ -632,6 +632,11 @@ func (m *Manager) backup(ctx context.Context, j *store.Job, t store.Tenant, r st
 		args = append(args, "--data", strings.ReplaceAll(p.DataTypes, " ", ""))
 	}
 
+	// Same as the old script's --fetch-parallelism; empty = engine default.
+	if fp, _ := m.Store.Setting(bg, "engine.fetch_parallelism"); fp != "" {
+		args = append(args, "--fetch-parallelism", fp)
+	}
+
 	out := m.Engine.Run(ctx, m.engineReq(j, t, r, logPath, args, true))
 
 	ps, perr := parsePrintables(out.Stdout)

@@ -49,6 +49,9 @@ Usage:
   librearca bundle-info     FILE      show what a config bundle contains (no password)
   librearca restore-bundle  [flags] FILE
                                       install a config bundle (server must be stopped)
+  librearca fetch-bundle    --endpoint E --bucket B [--region R] [--name N] --out FILE
+                                      download a config bundle from S3 (keys from
+                                      AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY; newest if no name)
   librearca import-corso    [flags] --toml PATH [--env PATH] [--name NAME] [--archive]
                                       register an existing Corso repo
   librearca version
@@ -78,6 +81,8 @@ func main() {
 		err = restoreBundle(args)
 	case "import-corso":
 		err = importCorso(args)
+	case "fetch-bundle":
+		err = fetchBundle(args)
 	case "version", "--version", "-v":
 		fmt.Println(product.Name, product.Version)
 	case "help", "--help", "-h":
@@ -440,6 +445,79 @@ func importCorso(args []string) error {
 	}
 
 	fmt.Println(msg)
+
+	return nil
+}
+
+func fetchBundle(args []string) error {
+	var (
+		t         bundle.S3Target
+		name, out string
+		list      bool
+	)
+
+	fs := flag.NewFlagSet("fetch-bundle", flag.ContinueOnError)
+	fs.StringVar(&t.Endpoint, "endpoint", "", "S3 endpoint host:port (empty = AWS)")
+	fs.StringVar(&t.Bucket, "bucket", "", "bucket")
+	fs.StringVar(&t.Region, "region", "", "region")
+	fs.BoolVar(&t.DisableTLS, "disable-tls", false, "use plain HTTP")
+	fs.BoolVar(&t.SkipVerify, "skip-verify", false, "accept a self-signed certificate")
+	fs.StringVar(&name, "name", "", "bundle name (default: newest)")
+	fs.StringVar(&out, "out", "", "where to write the bundle")
+	fs.BoolVar(&list, "list", false, "only list bundles")
+
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+
+	t.AccessKey, t.SecretKey = os.Getenv("AWS_ACCESS_KEY_ID"), os.Getenv("AWS_SECRET_ACCESS_KEY")
+	if t.Bucket == "" || t.AccessKey == "" || t.SecretKey == "" {
+		return errors.New("--bucket and the AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY environment variables are required")
+	}
+
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Minute)
+	defer cancel()
+
+	all, err := t.List(ctx)
+	if err != nil {
+		return err
+	}
+
+	if list {
+		for _, l := range all {
+			fmt.Printf("%s\t%d\t%s\n", l.Name, l.Size, l.Modified.Format(time.RFC3339))
+		}
+
+		return nil
+	}
+
+	if name == "" {
+		if len(all) == 0 {
+			return errors.New("no config bundles in that bucket")
+		}
+
+		name = all[0].Name
+	}
+
+	if out == "" {
+		return errors.New("--out is required")
+	}
+
+	data, err := t.Download(ctx, name)
+	if err != nil {
+		return err
+	}
+
+	if err := os.WriteFile(out, data, 0o600); err != nil {
+		return err
+	}
+
+	if ah, err := t.ReadActiveHost(ctx); err == nil && ah != nil {
+		fmt.Fprintf(os.Stderr, "note: server %s last used this bucket at %s. Stop it before enabling the new one.\n",
+			ah.Host, ah.At.Local().Format(time.RFC1123))
+	}
+
+	fmt.Println(name)
 
 	return nil
 }
