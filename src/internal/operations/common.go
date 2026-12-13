@@ -5,12 +5,12 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/model"
-	"github.com/alcionai/corso/src/internal/streamstore"
-	"github.com/alcionai/corso/src/pkg/backup"
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/store"
+	"github.com/sudoalex-zombie/corso/src/internal/model"
+	"github.com/sudoalex-zombie/corso/src/internal/streamstore"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/store"
 )
 
 func getBackupAndDetailsFromID(

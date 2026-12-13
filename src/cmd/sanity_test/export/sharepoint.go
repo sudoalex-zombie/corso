@@ -12,11 +12,11 @@ import (
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/tidwall/gjson"
 
-	"github.com/alcionai/corso/src/cmd/sanity_test/common"
-	"github.com/alcionai/corso/src/cmd/sanity_test/driveish"
-	"github.com/alcionai/corso/src/cmd/sanity_test/restore"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/services/m365/api"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/common"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/driveish"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/restore"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api"
 )
 
 func CheckSharePointExport(

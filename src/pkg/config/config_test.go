@@ -13,16 +13,16 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	"github.com/alcionai/corso/src/internal/common/str"
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/internal/tester/its"
-	"github.com/alcionai/corso/src/internal/tester/tconfig"
-	"github.com/alcionai/corso/src/pkg/account"
-	"github.com/alcionai/corso/src/pkg/control/repository"
-	"github.com/alcionai/corso/src/pkg/credentials"
-	"github.com/alcionai/corso/src/pkg/storage"
-	storeTD "github.com/alcionai/corso/src/pkg/storage/testdata"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	"github.com/sudoalex-zombie/corso/src/internal/common/str"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/its"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/tconfig"
+	"github.com/sudoalex-zombie/corso/src/pkg/account"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/pkg/storage"
+	storeTD "github.com/sudoalex-zombie/corso/src/pkg/storage/testdata"
 )
 
 const (

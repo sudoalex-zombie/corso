@@ -11,11 +11,11 @@ import (
 	"github.com/pkg/errors"
 	"golang.org/x/net/http2"
 
-	"github.com/alcionai/corso/src/internal/events"
-	"github.com/alcionai/corso/src/internal/version"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/dttm"
-	"github.com/alcionai/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/internal/events"
+	"github.com/sudoalex-zombie/corso/src/internal/version"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/dttm"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 // ---------------------------------------------------------------------------

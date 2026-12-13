@@ -7,12 +7,12 @@ import (
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/slices"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/pkg/errs/core"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/pkg/errs/core"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 // ---------------------------------------------------------------------------

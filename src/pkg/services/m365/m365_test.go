@@ -7,10 +7,10 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/internal/tester/its"
-	"github.com/alcionai/corso/src/internal/tester/tconfig"
-	"github.com/alcionai/corso/src/pkg/account"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/its"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/tconfig"
+	"github.com/sudoalex-zombie/corso/src/pkg/account"
 )
 
 type M365IntgSuite struct {

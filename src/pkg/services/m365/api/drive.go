@@ -9,10 +9,10 @@ import (
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/pkg/errors"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/errs/core"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/errs/core"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 // ---------------------------------------------------------------------------

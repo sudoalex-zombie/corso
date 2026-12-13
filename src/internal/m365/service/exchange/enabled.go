@@ -6,10 +6,10 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/services/m365/api"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 type getMailInboxer interface {

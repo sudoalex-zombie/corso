@@ -5,19 +5,19 @@ import (
 
 	"github.com/kopia/kopia/repo/manifest"
 
-	"github.com/alcionai/corso/src/internal/common/idname"
-	"github.com/alcionai/corso/src/internal/common/prefixmatcher"
-	"github.com/alcionai/corso/src/internal/data"
-	"github.com/alcionai/corso/src/internal/kopia/inject"
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/backup/identity"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/control/repository"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/export"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/metrics"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/common/idname"
+	"github.com/sudoalex-zombie/corso/src/internal/common/prefixmatcher"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	"github.com/sudoalex-zombie/corso/src/internal/kopia/inject"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/identity"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/export"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/metrics"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 type (

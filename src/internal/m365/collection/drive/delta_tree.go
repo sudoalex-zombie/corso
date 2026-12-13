@@ -8,11 +8,11 @@ import (
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/maps"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph/metadata"
-	"github.com/alcionai/corso/src/pkg/services/m365/custom"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph/metadata"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/custom"
 )
 
 // folderyMcFolderFace owns our delta processing tree.

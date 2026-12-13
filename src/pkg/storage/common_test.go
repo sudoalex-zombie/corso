@@ -7,9 +7,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/pkg/credentials"
-	"github.com/alcionai/corso/src/pkg/storage"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/pkg/storage"
 )
 
 type CommonCfgUnitSuite struct {

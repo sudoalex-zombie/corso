@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
 )
 
 const (

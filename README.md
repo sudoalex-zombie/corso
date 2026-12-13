@@ -1,3 +1,10 @@
+> [!IMPORTANT]
+> **This is a community fork of Corso**, the archived Microsoft 365 backup tool originally developed by Alcion.
+> It is being extended with an installer and a web GUI under a new name (to be decided; `tenantvault` is a placeholder).
+> Changes from upstream: no usage analytics are collected, an S3 `--region` option was added, and the Go module path
+> is `github.com/sudoalex-zombie/corso/src`. "Corso" is a trademark of its owner and is used here only to identify
+> the upstream project. This fork is not affiliated with or endorsed by Alcion or Veeam.
+
 > [!NOTE] 
 > **The Corso project is no longer actively maintained and has been archived**.
 

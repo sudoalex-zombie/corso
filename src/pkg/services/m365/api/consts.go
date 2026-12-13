@@ -1,7 +1,7 @@
 package api
 
 import (
-	"github.com/alcionai/corso/src/internal/common/keys"
+	"github.com/sudoalex-zombie/corso/src/internal/common/keys"
 )
 
 // Well knwon Folder Names

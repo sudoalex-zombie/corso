@@ -4,8 +4,8 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	"github.com/alcionai/corso/src/pkg/selectors"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	"github.com/sudoalex-zombie/corso/src/pkg/selectors"
 )
 
 type OneDriveOpts struct {

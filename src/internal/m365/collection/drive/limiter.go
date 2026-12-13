@@ -3,7 +3,7 @@ package drive
 import (
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
 )
 
 var (

@@ -11,12 +11,12 @@ import (
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/maps"
 
-	"github.com/alcionai/corso/src/internal/common/prefixmatcher"
-	"github.com/alcionai/corso/src/internal/data"
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/common/prefixmatcher"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 type LimiterUnitSuite struct {

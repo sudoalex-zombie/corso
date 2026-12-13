@@ -6,8 +6,8 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 type CreateItemExtensioner interface {

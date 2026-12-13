@@ -5,12 +5,12 @@ import (
 	"os"
 	"strings"
 
-	"github.com/alcionai/corso/src/internal/tester/tconfig"
-	"github.com/alcionai/corso/src/pkg/account"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/credentials"
-	"github.com/alcionai/corso/src/pkg/services/m365/api"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/tconfig"
+	"github.com/sudoalex-zombie/corso/src/pkg/account"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api"
 )
 
 type PermissionInfo struct {

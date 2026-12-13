@@ -5,15 +5,15 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/common/prefixmatcher"
-	"github.com/alcionai/corso/src/internal/data"
-	kinject "github.com/alcionai/corso/src/internal/kopia/inject"
-	"github.com/alcionai/corso/src/internal/m365"
-	"github.com/alcionai/corso/src/internal/operations/inject"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/common/prefixmatcher"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	kinject "github.com/sudoalex-zombie/corso/src/internal/kopia/inject"
+	"github.com/sudoalex-zombie/corso/src/internal/m365"
+	"github.com/sudoalex-zombie/corso/src/internal/operations/inject"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 var _ inject.BackupProducer = &mockBackupProducer{}

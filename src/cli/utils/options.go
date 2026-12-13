@@ -1,9 +1,9 @@
 package utils
 
 import (
-	"github.com/alcionai/corso/src/cli/flags"
-	"github.com/alcionai/corso/src/pkg/config"
-	"github.com/alcionai/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	"github.com/sudoalex-zombie/corso/src/pkg/config"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
 )
 
 // Control produces the control options based on the user's flags.

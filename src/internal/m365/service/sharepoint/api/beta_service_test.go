@@ -8,11 +8,11 @@ import (
 	"github.com/stretchr/testify/require"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/internal/tester/tconfig"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph/betasdk/models"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/internal/tester/tconfig"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph/betasdk/models"
 )
 
 type BetaUnitSuite struct {

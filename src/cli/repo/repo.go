@@ -7,13 +7,13 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/exp/maps"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	. "github.com/alcionai/corso/src/cli/print"
-	"github.com/alcionai/corso/src/cli/utils"
-	"github.com/alcionai/corso/src/internal/events"
-	"github.com/alcionai/corso/src/pkg/control/repository"
-	"github.com/alcionai/corso/src/pkg/path"
-	repo "github.com/alcionai/corso/src/pkg/repository"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	. "github.com/sudoalex-zombie/corso/src/cli/print"
+	"github.com/sudoalex-zombie/corso/src/cli/utils"
+	"github.com/sudoalex-zombie/corso/src/internal/events"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	repo "github.com/sudoalex-zombie/corso/src/pkg/repository"
 )
 
 const (

@@ -1,8 +1,8 @@
 package control
 
 import (
-	"github.com/alcionai/corso/src/pkg/control/repository"
-	"github.com/alcionai/corso/src/pkg/extensions"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/extensions"
 )
 
 // Options holds the optional configurations for a process

@@ -11,8 +11,8 @@ import (
 	"github.com/tidwall/pretty"
 	"github.com/tomlazar/table"
 
-	"github.com/alcionai/corso/src/internal/common/color"
-	"github.com/alcionai/corso/src/internal/observe"
+	"github.com/sudoalex-zombie/corso/src/internal/common/color"
+	"github.com/sudoalex-zombie/corso/src/internal/observe"
 )
 
 var (

@@ -9,15 +9,15 @@ import (
 	"github.com/alcionai/clues"
 	"golang.org/x/exp/maps"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/internal/common/readers"
-	"github.com/alcionai/corso/src/internal/common/str"
-	"github.com/alcionai/corso/src/internal/m365/collection/drive/metadata"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/services/m365/api"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
-	"github.com/alcionai/corso/src/pkg/services/m365/custom"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/internal/common/readers"
+	"github.com/sudoalex-zombie/corso/src/internal/common/str"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/drive/metadata"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/custom"
 )
 
 const (

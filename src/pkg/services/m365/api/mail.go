@@ -13,14 +13,14 @@ import (
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 	"github.com/microsoftgraph/msgraph-sdk-go/users"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/internal/common/sanitize"
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/dttm"
-	"github.com/alcionai/corso/src/pkg/errs/core"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/internal/common/sanitize"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/dttm"
+	"github.com/sudoalex-zombie/corso/src/pkg/errs/core"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 const (

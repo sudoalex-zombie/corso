@@ -1,7 +1,7 @@
 package metadata
 
 import (
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 func IsMetadataFile(p path.Path) bool {

@@ -6,12 +6,12 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	"github.com/alcionai/corso/src/cli/utils"
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/pkg/dttm"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/selectors"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	"github.com/sudoalex-zombie/corso/src/cli/utils"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/pkg/dttm"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/selectors"
 )
 
 type SharePointUtilsSuite struct {

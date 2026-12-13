@@ -10,9 +10,9 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/common/jwt"
-	"github.com/alcionai/corso/src/internal/common/pii"
-	"github.com/alcionai/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/internal/common/jwt"
+	"github.com/sudoalex-zombie/corso/src/internal/common/pii"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 const (

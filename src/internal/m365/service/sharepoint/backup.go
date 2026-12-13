@@ -5,19 +5,19 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/common/prefixmatcher"
-	"github.com/alcionai/corso/src/internal/data"
-	"github.com/alcionai/corso/src/internal/m365/collection/drive"
-	"github.com/alcionai/corso/src/internal/m365/collection/site"
-	"github.com/alcionai/corso/src/internal/m365/support"
-	"github.com/alcionai/corso/src/internal/operations/inject"
-	"github.com/alcionai/corso/src/pkg/account"
-	"github.com/alcionai/corso/src/pkg/backup/metadata"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/services/m365/api"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/internal/common/prefixmatcher"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/drive"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/site"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/support"
+	"github.com/sudoalex-zombie/corso/src/internal/operations/inject"
+	"github.com/sudoalex-zombie/corso/src/pkg/account"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/metadata"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 type sharePointBackup struct{}

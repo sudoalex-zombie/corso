@@ -10,13 +10,13 @@ import (
 	"github.com/stretchr/testify/require"
 	"golang.org/x/exp/maps"
 
-	"github.com/alcionai/corso/src/internal/kopia"
-	"github.com/alcionai/corso/src/internal/model"
-	"github.com/alcionai/corso/src/internal/streamstore"
-	"github.com/alcionai/corso/src/pkg/backup"
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/fault"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/kopia"
+	"github.com/sudoalex-zombie/corso/src/internal/model"
+	"github.com/sudoalex-zombie/corso/src/internal/streamstore"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 // ---------------------------------------------------------------------------

@@ -8,10 +8,10 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/viper"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	"github.com/alcionai/corso/src/internal/common/str"
-	"github.com/alcionai/corso/src/pkg/credentials"
-	"github.com/alcionai/corso/src/pkg/storage"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	"github.com/sudoalex-zombie/corso/src/internal/common/str"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/pkg/storage"
 )
 
 // configureStorage builds a complete storage configuration from a mix of

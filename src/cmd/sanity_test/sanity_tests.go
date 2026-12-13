@@ -8,12 +8,12 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/cli/print"
-	"github.com/alcionai/corso/src/cmd/sanity_test/common"
-	"github.com/alcionai/corso/src/cmd/sanity_test/export"
-	"github.com/alcionai/corso/src/cmd/sanity_test/restore"
-	"github.com/alcionai/corso/src/pkg/logger"
-	"github.com/alcionai/corso/src/pkg/services/m365/api/graph"
+	"github.com/sudoalex-zombie/corso/src/cli/print"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/common"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/export"
+	"github.com/sudoalex-zombie/corso/src/cmd/sanity_test/restore"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph"
 )
 
 // ---------------------------------------------------------------------------

@@ -8,8 +8,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/internal/common/pii"
-	"github.com/alcionai/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/internal/common/pii"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
 )
 
 type URLUnitSuite struct {

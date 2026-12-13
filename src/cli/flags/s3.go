@@ -5,8 +5,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/pkg/credentials"
-	"github.com/alcionai/corso/src/pkg/storage"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/pkg/storage"
 )
 
 // S3 bucket flags
@@ -16,6 +16,7 @@ const (
 	PrefixFN         = "prefix"
 	DoNotUseTLSFN    = "disable-tls"
 	DoNotVerifyTLSFN = "disable-tls-verification"
+	RegionFN         = "region"
 )
 
 // S3 bucket flag values
@@ -25,6 +26,7 @@ var (
 	PrefixFV         string
 	DoNotUseTLSFV    bool
 	DoNotVerifyTLSFV bool
+	RegionFV         string
 )
 
 // S3 bucket flags
@@ -38,6 +40,7 @@ func AddS3BucketFlags(cmd *cobra.Command) {
 	fs.StringVar(&EndpointFV, EndpointFN, "", "S3 service endpoint.")
 	fs.BoolVar(&DoNotUseTLSFV, DoNotUseTLSFN, false, "Disable TLS (HTTPS)")
 	fs.BoolVar(&DoNotVerifyTLSFV, DoNotVerifyTLSFN, false, "Disable TLS (HTTPS) certificate verification.")
+	fs.StringVar(&RegionFV, RegionFN, "", "S3 region. Leave empty to auto-detect; set it for servers that require one (e.g. Garage).")
 }
 
 func S3FlagOverrides(cmd *cobra.Command) map[string]string {
@@ -80,6 +83,10 @@ func PopulateS3Flags(flagset PopulatedFlags) map[string]string {
 
 	if _, ok := flagset[EndpointFN]; ok {
 		s3Overrides[storage.Endpoint] = EndpointFV
+	}
+
+	if _, ok := flagset[RegionFN]; ok {
+		s3Overrides[storage.Region] = RegionFV
 	}
 
 	return s3Overrides

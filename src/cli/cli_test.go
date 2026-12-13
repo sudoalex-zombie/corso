@@ -7,8 +7,8 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/alcionai/corso/src/cli"
-	"github.com/alcionai/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/cli"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
 )
 
 type CLIUnitSuite struct {

@@ -7,10 +7,10 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/cli/flags"
-	. "github.com/alcionai/corso/src/cli/print"
-	"github.com/alcionai/corso/src/pkg/control"
-	"github.com/alcionai/corso/src/pkg/dttm"
+	"github.com/sudoalex-zombie/corso/src/cli/flags"
+	. "github.com/sudoalex-zombie/corso/src/cli/print"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/dttm"
 )
 
 type RestoreCfgOpts struct {

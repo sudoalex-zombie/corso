@@ -6,9 +6,9 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/kopia/kopia/repo/manifest"
 
-	"github.com/alcionai/corso/src/internal/model"
-	"github.com/alcionai/corso/src/pkg/backup"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/model"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 type queryFilters struct {

@@ -8,13 +8,13 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
-	"github.com/alcionai/corso/src/internal/data"
-	"github.com/alcionai/corso/src/internal/diagnostics"
-	"github.com/alcionai/corso/src/pkg/backup/details"
-	"github.com/alcionai/corso/src/pkg/fault"
-	betamodels "github.com/alcionai/corso/src/pkg/services/m365/api/graph/betasdk/models"
-	betasites "github.com/alcionai/corso/src/pkg/services/m365/api/graph/betasdk/sites"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	"github.com/sudoalex-zombie/corso/src/internal/diagnostics"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/details"
+	"github.com/sudoalex-zombie/corso/src/pkg/fault"
+	betamodels "github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph/betasdk/models"
+	betasites "github.com/sudoalex-zombie/corso/src/pkg/services/m365/api/graph/betasdk/sites"
 )
 
 type NameID struct {

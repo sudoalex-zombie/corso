@@ -5,14 +5,14 @@ import (
 
 	"github.com/alcionai/clues"
 
-	"github.com/alcionai/corso/src/internal/data"
-	"github.com/alcionai/corso/src/internal/m365/collection/drive"
-	"github.com/alcionai/corso/src/internal/m365/collection/exchange"
-	"github.com/alcionai/corso/src/internal/m365/collection/groups"
-	"github.com/alcionai/corso/src/internal/m365/collection/teamschats"
-	"github.com/alcionai/corso/src/pkg/count"
-	"github.com/alcionai/corso/src/pkg/path"
-	"github.com/alcionai/corso/src/pkg/store"
+	"github.com/sudoalex-zombie/corso/src/internal/data"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/drive"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/exchange"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/groups"
+	"github.com/sudoalex-zombie/corso/src/internal/m365/collection/teamschats"
+	"github.com/sudoalex-zombie/corso/src/pkg/count"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/pkg/store"
 )
 
 func (ctrl *Controller) DeserializeMetadataFiles(

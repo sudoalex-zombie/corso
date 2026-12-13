@@ -13,12 +13,12 @@ import (
 	"github.com/stretchr/testify/suite"
 	"golang.org/x/exp/slices"
 
-	"github.com/alcionai/corso/src/internal/model"
-	"github.com/alcionai/corso/src/internal/tester"
-	"github.com/alcionai/corso/src/internal/version"
-	"github.com/alcionai/corso/src/pkg/backup"
-	"github.com/alcionai/corso/src/pkg/backup/identity"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/model"
+	"github.com/sudoalex-zombie/corso/src/internal/tester"
+	"github.com/sudoalex-zombie/corso/src/internal/version"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup"
+	"github.com/sudoalex-zombie/corso/src/pkg/backup/identity"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 func makeManifest(id, incmpl, bID string) *snapshot.Manifest {

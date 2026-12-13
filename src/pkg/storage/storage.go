@@ -7,8 +7,8 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/cast"
 
-	"github.com/alcionai/corso/src/internal/common"
-	"github.com/alcionai/corso/src/pkg/path"
+	"github.com/sudoalex-zombie/corso/src/internal/common"
+	"github.com/sudoalex-zombie/corso/src/pkg/path"
 )
 
 var ErrVerifyingConfigStorage = clues.New("verifying configs in corso config file")

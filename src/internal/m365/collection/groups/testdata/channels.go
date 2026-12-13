@@ -4,7 +4,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/microsoftgraph/msgraph-sdk-go/models"
 
-	"github.com/alcionai/corso/src/internal/common/ptr"
+	"github.com/sudoalex-zombie/corso/src/internal/common/ptr"
 )
 
 func StubChannels(ids ...string) []models.Channelable {

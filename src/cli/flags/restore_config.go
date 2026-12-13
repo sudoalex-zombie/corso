@@ -3,7 +3,7 @@ package flags
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/alcionai/corso/src/pkg/control"
+	"github.com/sudoalex-zombie/corso/src/pkg/control"
 )
 
 const (

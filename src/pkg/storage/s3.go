@@ -10,9 +10,9 @@ import (
 	"github.com/alcionai/clues"
 	"github.com/spf13/cast"
 
-	"github.com/alcionai/corso/src/internal/common"
-	"github.com/alcionai/corso/src/internal/common/str"
-	"github.com/alcionai/corso/src/pkg/credentials"
+	"github.com/sudoalex-zombie/corso/src/internal/common"
+	"github.com/sudoalex-zombie/corso/src/internal/common/str"
+	"github.com/sudoalex-zombie/corso/src/pkg/credentials"
 )
 
 type S3Config struct {
@@ -22,11 +22,15 @@ type S3Config struct {
 	Prefix         string
 	DoNotUseTLS    bool
 	DoNotVerifyTLS bool
+	// Region is optional. Leave empty to let the client discover it. Set it
+	// for S3-compatible servers (e.g. Garage) that require a specific region.
+	Region string
 }
 
 var excludedS3ConfigFieldsForHashing = []string{
 	"DoNotUseTLS",
 	"DoNotVerifyTLS",
+	"Region",
 	"AccessKey",
 	"SecretKey",
 	"SessionToken",
@@ -42,6 +46,7 @@ const (
 	keyS3SessionToken   = "s3_session_token"
 	keyS3DoNotUseTLS    = "s3_donotusetls"
 	keyS3DoNotVerifyTLS = "s3_donotverifytls"
+	keyS3Region         = "s3_region"
 )
 
 // config exported name consts
@@ -51,6 +56,7 @@ const (
 	Prefix         = "prefix"
 	DoNotUseTLS    = "donotusetls"
 	DoNotVerifyTLS = "donotverifytls"
+	Region         = "region"
 )
 
 // config file keys
@@ -60,6 +66,7 @@ const (
 	PrefixKey                 = "prefix"
 	DisableTLSKey             = "disable_tls"
 	DisableTLSVerificationKey = "disable_tls_verification"
+	RegionKey                 = "region"
 
 	AccessKey       = "aws_access_key_id"
 	SecretAccessKey = "aws_secret_access_key"
@@ -93,6 +100,7 @@ func buildS3ConfigFromMap(config map[string]string) (*S3Config, error) {
 		c.Prefix = orEmptyString(config[keyS3Prefix])
 		c.DoNotUseTLS = str.ParseBool(config[keyS3DoNotUseTLS])
 		c.DoNotVerifyTLS = str.ParseBool(config[keyS3DoNotVerifyTLS])
+		c.Region = orEmptyString(config[keyS3Region])
 	}
 
 	return c, c.validate()
@@ -105,6 +113,7 @@ func (c *S3Config) normalize() S3Config {
 		Prefix:         common.NormalizePrefix(c.Prefix),
 		DoNotUseTLS:    c.DoNotUseTLS,
 		DoNotVerifyTLS: c.DoNotVerifyTLS,
+		Region:         c.Region,
 	}
 }
 
@@ -122,6 +131,10 @@ func (c *S3Config) StringConfig() (map[string]string, error) {
 		keyS3SessionToken:   c.SessionToken,
 		keyS3DoNotUseTLS:    strconv.FormatBool(cn.DoNotUseTLS),
 		keyS3DoNotVerifyTLS: strconv.FormatBool(cn.DoNotVerifyTLS),
+	}
+
+	if len(cn.Region) > 0 {
+		cfg[keyS3Region] = cn.Region
 	}
 
 	return cfg, cn.validate()
@@ -172,6 +185,7 @@ func s3Overrides(in map[string]string) map[string]string {
 		Prefix:                 in[Prefix],
 		DoNotUseTLS:            in[DoNotUseTLS],
 		DoNotVerifyTLS:         in[DoNotVerifyTLS],
+		Region:                 in[Region],
 		StorageProviderTypeKey: in[StorageProviderTypeKey],
 	}
 }
@@ -182,6 +196,7 @@ func (c *S3Config) s3ConfigsFromStore(kvg Getter) {
 	c.Prefix = cast.ToString(kvg.Get(PrefixKey))
 	c.DoNotUseTLS = cast.ToBool(kvg.Get(DisableTLSKey))
 	c.DoNotVerifyTLS = cast.ToBool(kvg.Get(DisableTLSVerificationKey))
+	c.Region = cast.ToString(kvg.Get(RegionKey))
 }
 
 func (c *S3Config) s3CredsFromStore(kvg Getter) {
@@ -251,6 +266,8 @@ func (c *S3Config) ApplyConfigOverrides(
 		strconv.FormatBool(c.DoNotVerifyTLS),
 		"false"))
 
+	c.Region = str.First(overrides[Region], c.Region)
+
 	return c.validate()
 }
 
@@ -267,4 +284,8 @@ func (c *S3Config) WriteConfigToStore(
 	kvs.Set(PrefixKey, s3Config.Prefix)
 	kvs.Set(DisableTLSKey, s3Config.DoNotUseTLS)
 	kvs.Set(DisableTLSVerificationKey, s3Config.DoNotVerifyTLS)
+
+	if len(s3Config.Region) > 0 {
+		kvs.Set(RegionKey, s3Config.Region)
+	}
 }

@@ -7,8 +7,8 @@ import (
 	"github.com/kopia/kopia/repo/blob"
 	"github.com/kopia/kopia/repo/blob/s3"
 
-	"github.com/alcionai/corso/src/pkg/control/repository"
-	"github.com/alcionai/corso/src/pkg/storage"
+	"github.com/sudoalex-zombie/corso/src/pkg/control/repository"
+	"github.com/sudoalex-zombie/corso/src/pkg/storage"
 )
 
 const (
@@ -33,6 +33,7 @@ func s3BlobStorage(
 	opts := s3.Options{
 		BucketName:          cfg.Bucket,
 		Endpoint:            endpoint,
+		Region:              cfg.Region,
 		Prefix:              cfg.Prefix,
 		DoNotUseTLS:         cfg.DoNotUseTLS,
 		DoNotVerifyTLS:      cfg.DoNotVerifyTLS,

@@ -15,8 +15,8 @@ import (
 	"github.com/vbauerster/mpb/v8"
 	"github.com/vbauerster/mpb/v8/decor"
 
-	"github.com/alcionai/corso/src/internal/common/color"
-	"github.com/alcionai/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/internal/common/color"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 const (

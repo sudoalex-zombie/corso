@@ -3,7 +3,7 @@ package events
 import (
 	"context"
 
-	"github.com/alcionai/corso/src/pkg/logger"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 func signalDump(ctx context.Context) {

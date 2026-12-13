@@ -6,10 +6,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	. "github.com/alcionai/corso/src/cli/print"
-	"github.com/alcionai/corso/src/cmd/factory/impl"
-	"github.com/alcionai/corso/src/internal/common/crash"
-	"github.com/alcionai/corso/src/pkg/logger"
+	. "github.com/sudoalex-zombie/corso/src/cli/print"
+	"github.com/sudoalex-zombie/corso/src/cmd/factory/impl"
+	"github.com/sudoalex-zombie/corso/src/internal/common/crash"
+	"github.com/sudoalex-zombie/corso/src/pkg/logger"
 )
 
 var factoryCmd = &cobra.Command{
