@@ -523,7 +523,7 @@ func mustGetBlobConfig(t *testing.T, c *conn) format.BlobStorageConfiguration {
 	require.Implements(t, (*repo.DirectRepository)(nil), c.Repository)
 	dr := c.Repository.(repo.DirectRepository)
 
-	blobCfg, err := dr.FormatManager().BlobCfgBlob()
+	blobCfg, err := dr.FormatManager().BlobCfgBlob(context.Background())
 	require.NoError(t, err, "getting repo config blob")
 
 	return blobCfg

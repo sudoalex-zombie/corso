@@ -14,6 +14,7 @@ import (
 	"github.com/kopia/kopia/snapshot"
 	"github.com/kopia/kopia/snapshot/policy"
 	"github.com/kopia/kopia/snapshot/snapshotfs"
+	kupload "github.com/kopia/kopia/snapshot/upload"
 	"github.com/kopia/kopia/snapshot/snapshotmaintenance"
 	"golang.org/x/exp/maps"
 	"golang.org/x/exp/slices"
@@ -380,8 +381,8 @@ func (w Wrapper) makeSnapshotWithRoot(
 			}
 
 			// By default Uploader is best-attempt.
-			u := snapshotfs.NewUploader(rw)
-			progress.UploadProgress = u.Progress
+			u := kupload.NewUploader(rw)
+			progress.Progress = u.Progress
 			u.Progress = progress
 			u.CheckpointLabels = tags
 
