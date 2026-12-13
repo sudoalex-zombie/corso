@@ -1,22 +1,31 @@
 name: CI
 
+# Kept lean: private repos have limited Actions minutes.
 on:
   push:
     branches: [main]
+    paths-ignore: ["**.md", "design/**", "website/**", "docker/**"]
   pull_request:
+    paths-ignore: ["**.md", "design/**", "website/**", "docker/**"]
   schedule:
-    # Weekly build against the latest Go and dependency versions, to catch
+    # Monthly build against the latest Go and dependency versions, to catch
     # breakage before a release does.
-    - cron: "0 6 * * 1"
+    - cron: "0 6 1 * *"
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A new push cancels the older run for the same branch or PR.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   engine:
     name: Engine build and unit tests
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: src
@@ -35,6 +44,7 @@ jobs:
   server:
     name: Server, GUI and installer
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
@@ -61,8 +71,10 @@ jobs:
       - name: Lint the installer
         run: shellcheck -S warning deploy/install.sh
       - name: Build a release tarball
+        if: github.event_name != 'pull_request'
         run: make dist VERSION=ci-${{ github.run_number }}
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: librearca-linux-amd64
           path: dist/*.tar.gz*
