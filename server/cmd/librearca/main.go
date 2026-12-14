@@ -168,6 +168,8 @@ func serve(args []string) error {
 		Web: webdist.FS(), Started: time.Now(),
 	}
 
+	mgr.GraphFor = srv.GraphFor
+
 	sc := &sched.Scheduler{Store: st, Jobs: mgr, Log: log, Bundle: srv.NightlyBundle}
 	srv.Sched = sc
 

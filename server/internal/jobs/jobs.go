@@ -12,6 +12,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
@@ -301,7 +302,7 @@ func (m *Manager) execute(ctx context.Context, j store.Job) {
 
 	j.State = "running"
 
-	res := m.runKind(ctx, &j, logPath)
+	res := m.safeRun(ctx, &j, logPath)
 
 	switch {
 	case errors.Is(res, context.Canceled) || ctx.Err() != nil:
@@ -323,6 +324,20 @@ func (m *Manager) execute(ctx context.Context, j store.Job) {
 	}
 
 	m.Log.Info("job finished", "job", j.ID, "kind", j.Kind, "state", j.State, "label", j.Label)
+}
+
+// safeRun turns a panic in one job into that job's failure instead of
+// taking the whole server down.
+func (m *Manager) safeRun(ctx context.Context, j *store.Job, logPath string) (err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			m.Log.Error("job panicked", "job", j.ID, "kind", j.Kind, "panic", r, "stack", string(debug.Stack()))
+			m.appendLog(j, logPath, fmt.Sprintf("internal error: %v (this is a LibreArca bug; please send the diagnostics zip)", r))
+			err = fmt.Errorf("internal error: %v", r)
+		}
+	}()
+
+	return m.runKind(ctx, j, logPath)
 }
 
 func (m *Manager) engineReq(j *store.Job, t store.Tenant, r store.Repo, logPath string, args []string, jsonOut bool) engine.Request {
@@ -703,6 +718,10 @@ func (m *Manager) discover(ctx context.Context, j *store.Job, logPath string) er
 	t, err := m.Store.Tenant(bg, *j.TenantID)
 	if err != nil {
 		return err
+	}
+
+	if m.GraphFor == nil {
+		return errors.New("internal error: Graph client not configured")
 	}
 
 	gc, err := m.GraphFor(bg, t)
