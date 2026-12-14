@@ -101,6 +101,7 @@ func (s *Server) Router() http.Handler {
 			r.Get("/jobs/{id}", s.handleJob)
 			r.Get("/jobs/{id}/log", s.handleJobLog)
 			r.Get("/jobs/{id}/stream", s.handleJobStream)
+			r.Get("/jobs/{id}/detail", s.handleJobDetail)
 			r.With(s.requireRole("operator")).Post("/jobs/{id}/cancel", s.handleCancelJob)
 			r.With(s.requireRole("operator")).Post("/jobs/{id}/pin", s.handlePinJob)
 

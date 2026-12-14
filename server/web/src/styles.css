@@ -166,3 +166,4 @@ pre.log {
 .center { display: flex; min-height: 100vh; align-items: center; justify-content: center; }
 ul { margin: 0 0 10px; padding-left: 20px; }
 .button.primary-link { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+pre.log.short { height: 35vh; }

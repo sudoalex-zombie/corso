@@ -146,6 +146,66 @@ export function JobDetail({ id }: { id: number }) {
           {lines.length ? lines.join('\n') : streamState === 'queued' ? 'Waiting for a free slot…' : ''}
         </pre>
       </Card>
+      {j && (j.state === 'running' || j.state === 'queued') && <LiveDetail id={id} />}
     </Page>
+  )
+}
+
+// LiveDetail shows what the engine is working on right now (folders and item
+// counts), read from the engine's own detail log. Not saved anywhere new.
+function LiveDetail({ id }: { id: number }) {
+  const [lines, setLines] = useState<string[]>([])
+  const [all, setAll] = useState(false)
+  const [follow, setFollow] = useState(true)
+  const box = useRef<HTMLPreElement>(null)
+
+  useEffect(() => {
+    setLines([])
+    const es = new EventSource(`/api/v1/jobs/${id}/detail${all ? '?all=1' : ''}`)
+    let buf: string[] = []
+    const flush = setInterval(() => {
+      if (buf.length) {
+        const add = buf
+        buf = []
+        setLines((l) => {
+          const n = l.concat(add)
+          return n.length > 3000 ? n.slice(n.length - 3000) : n
+        })
+      }
+    }, 300)
+    es.onmessage = (e) => buf.push(e.data)
+    es.addEventListener('end', () => es.close())
+    return () => {
+      clearInterval(flush)
+      es.close()
+    }
+  }, [id, all])
+
+  useEffect(() => {
+    if (follow && box.current) box.current.scrollTop = box.current.scrollHeight
+  }, [lines, follow])
+
+  return (
+    <Card
+      title={
+        <>
+          Live detail <span className="muted small">(what the engine is doing now; not added to the job log)</span>
+        </>
+      }
+      actions={
+        <>
+          <label className="check small">
+            <input type="checkbox" checked={all} onChange={(e) => setAll(e.target.checked)} /> Every engine line
+          </label>
+          <label className="check small">
+            <input type="checkbox" checked={follow} onChange={(e) => setFollow(e.target.checked)} /> Follow
+          </label>
+        </>
+      }
+    >
+      <pre className="log short" ref={box}>
+        {lines.length ? lines.join('\n') : 'Waiting for the engine… (folders show up here as they start; counts update every 1,000 items)'}
+      </pre>
+    </Card>
   )
 }
