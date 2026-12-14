@@ -945,7 +945,7 @@ func (s *Server) computeHealth(ctx context.Context) health {
 			}
 
 			switch {
-			case j.State != "succeeded":
+			case j.State != "succeeded" && j.State != "skipped":
 				failed++
 			case j.Errors > 0:
 				warned++

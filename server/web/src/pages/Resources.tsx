@@ -46,9 +46,9 @@ export function Resources() {
           </thead>
           <tbody>
             {data.map((r) => (
-              <tr key={r.id} className={r.excluded ? 'dim' : ''}>
+              <tr key={r.id} className={r.excluded || r.gone ? 'dim' : ''}>
                 <td className="muted">{r.id}</td>
-                <td>{r.name}</td>
+                <td>{r.name}{r.gone && <span className="badge grey" title="Discovery no longer finds this account; it is not backed up"> gone</span>}</td>
                 <td>{r.kind}</td>
                 <td className="small">{r.email || r.url}</td>
                 <td className="small muted">{ago(r.lastSeen)}</td>

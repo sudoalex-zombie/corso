@@ -513,20 +513,22 @@ type Resource struct {
 	URL      string `json:"url"`
 	LastSeen string `json:"lastSeen"`
 	Excluded bool   `json:"excluded"`
+	// Gone is set when discovery no longer finds the resource.
+	Gone bool `json:"gone"`
 }
 
 func (s *Store) UpsertResource(ctx context.Context, r Resource) error {
 	_, err := s.DB.ExecContext(ctx,
 		`INSERT INTO resources(tenant_id, kind, graph_id, name, email, url, last_seen) VALUES(?, ?, ?, ?, ?, ?, ?)
 		 ON CONFLICT(tenant_id, kind, graph_id) DO UPDATE SET name = excluded.name, email = excluded.email,
-		 url = excluded.url, last_seen = excluded.last_seen`,
+		 url = excluded.url, last_seen = excluded.last_seen, gone = 0`,
 		r.TenantID, r.Kind, r.GraphID, r.Name, r.Email, r.URL, Now())
 
 	return err
 }
 
 func (s *Store) Resources(ctx context.Context, tenantID int64, kind, q string) ([]Resource, error) {
-	query := `SELECT id, tenant_id, kind, graph_id, name, email, url, last_seen, excluded FROM resources WHERE tenant_id = ?`
+	query := `SELECT id, tenant_id, kind, graph_id, name, email, url, last_seen, excluded, gone FROM resources WHERE tenant_id = ?`
 	args := []any{tenantID}
 
 	if kind != "" {
@@ -552,7 +554,7 @@ func (s *Store) Resources(ctx context.Context, tenantID int64, kind, q string) (
 
 	for rows.Next() {
 		var r Resource
-		if err := rows.Scan(&r.ID, &r.TenantID, &r.Kind, &r.GraphID, &r.Name, &r.Email, &r.URL, &r.LastSeen, &r.Excluded); err != nil {
+		if err := rows.Scan(&r.ID, &r.TenantID, &r.Kind, &r.GraphID, &r.Name, &r.Email, &r.URL, &r.LastSeen, &r.Excluded, &r.Gone); err != nil {
 			return nil, err
 		}
 
@@ -566,13 +568,24 @@ func (s *Store) Resource(ctx context.Context, id int64) (Resource, error) {
 	var r Resource
 
 	err := s.DB.QueryRowContext(ctx,
-		`SELECT id, tenant_id, kind, graph_id, name, email, url, last_seen, excluded FROM resources WHERE id = ?`, id).
-		Scan(&r.ID, &r.TenantID, &r.Kind, &r.GraphID, &r.Name, &r.Email, &r.URL, &r.LastSeen, &r.Excluded)
+		`SELECT id, tenant_id, kind, graph_id, name, email, url, last_seen, excluded, gone FROM resources WHERE id = ?`, id).
+		Scan(&r.ID, &r.TenantID, &r.Kind, &r.GraphID, &r.Name, &r.Email, &r.URL, &r.LastSeen, &r.Excluded, &r.Gone)
 	if errors.Is(err, sql.ErrNoRows) {
 		return r, ErrNotFound
 	}
 
 	return r, err
+}
+
+// MarkGone flags resources of a kind that discovery didn't see since `since`.
+func (s *Store) MarkGone(ctx context.Context, tenantID int64, kind, since string) (int64, error) {
+	res, err := s.DB.ExecContext(ctx,
+		`UPDATE resources SET gone = 1 WHERE tenant_id = ? AND kind = ? AND last_seen < ? AND gone = 0`, tenantID, kind, since)
+	if err != nil {
+		return 0, err
+	}
+
+	return res.RowsAffected()
 }
 
 func (s *Store) SetResourceExcluded(ctx context.Context, id int64, excluded bool) error {
@@ -825,7 +838,7 @@ func (s *Store) MarkInterrupted(ctx context.Context) (int64, error) {
 
 // LastFinished returns the most recent finished job for a policy+resource.
 func (s *Store) LastFinished(ctx context.Context, policyID int64, resourceID *int64, state string) (Job, error) {
-	q := `SELECT ` + jobCols + ` FROM jobs WHERE policy_id = ? AND state IN ('succeeded','failed','cancelled','interrupted')`
+	q := `SELECT ` + jobCols + ` FROM jobs WHERE policy_id = ? AND state IN ('succeeded','skipped','failed','cancelled','interrupted')`
 	args := []any{policyID}
 
 	if state != "" {

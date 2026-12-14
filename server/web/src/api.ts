@@ -101,7 +101,7 @@ export interface Repo {
 
 export interface Resource {
   id: number; tenantId: number; kind: string; graphId: string; name: string
-  email: string; url: string; lastSeen: string; excluded: boolean
+  email: string; url: string; lastSeen: string; excluded: boolean; gone: boolean
 }
 
 export interface Policy {

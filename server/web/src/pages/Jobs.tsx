@@ -18,7 +18,7 @@ export function Jobs() {
       <div className="row filters">
         <select value={state} onChange={(e) => setState(e.target.value)}>
           <option value="">Any state</option>
-          {['queued', 'running', 'succeeded', 'failed', 'cancelled', 'interrupted'].map((s) => <option key={s}>{s}</option>)}
+          {['queued', 'running', 'succeeded', 'skipped', 'failed', 'cancelled', 'interrupted'].map((s) => <option key={s}>{s}</option>)}
         </select>
         <select value={kind} onChange={(e) => setKind(e.target.value)}>
           <option value="">Any kind</option>

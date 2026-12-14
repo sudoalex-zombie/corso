@@ -311,6 +311,7 @@ type User struct {
 	Mail        string `json:"mail"`
 	UPN         string `json:"userPrincipalName"`
 	Enabled     *bool  `json:"accountEnabled"`
+	UserType    string `json:"userType"`
 }
 
 type Site struct {
@@ -328,7 +329,7 @@ type Group struct {
 }
 
 func (c *Client) Users(ctx context.Context) ([]User, error) {
-	return getAll[User](ctx, c, GraphBase+"/users?$top=999&$select=id,displayName,mail,userPrincipalName,accountEnabled")
+	return getAll[User](ctx, c, GraphBase+"/users?$top=999&$select=id,displayName,mail,userPrincipalName,accountEnabled,userType")
 }
 
 func (c *Client) Sites(ctx context.Context) ([]Site, error) {

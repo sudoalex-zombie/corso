@@ -182,7 +182,7 @@ func PolicyResources(ctx context.Context, s *store.Store, p store.Policy) ([]sto
 		out := all[:0]
 
 		for _, r := range all {
-			if !r.Excluded {
+			if !r.Excluded && !r.Gone {
 				out = append(out, r)
 			}
 		}

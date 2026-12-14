@@ -310,6 +310,8 @@ func (m *Manager) execute(ctx context.Context, j store.Job) {
 		if j.Summary == "" {
 			j.Summary = "cancelled"
 		}
+	case errors.Is(res, ErrSkipped):
+		j.State = "skipped"
 	case res != nil:
 		j.State = "failed"
 		if j.Summary == "" {
@@ -324,6 +326,22 @@ func (m *Manager) execute(ctx context.Context, j store.Job) {
 	}
 
 	m.Log.Info("job finished", "job", j.ID, "kind", j.Kind, "state", j.State, "label", j.Label)
+}
+
+// engineSaid reports whether the job's engine detail log contains text.
+func engineSaid(logPath, text string) bool {
+	b, err := os.ReadFile(strings.TrimSuffix(logPath, ".log") + ".engine.log")
+	return err == nil && bytes.Contains(b, []byte(text))
+}
+
+// ErrSkipped ends a job as "skipped": nothing to do, not a failure.
+var ErrSkipped = errors.New("skipped")
+
+var serviceNoun = map[string]string{
+	"exchange":   "mailbox",
+	"onedrive":   "OneDrive",
+	"sharepoint": "site content",
+	"groups":     "group content",
 }
 
 // safeRun turns a panic in one job into that job's failure instead of
@@ -672,8 +690,17 @@ func (m *Manager) backup(ctx context.Context, j *store.Job, t store.Tenant, r st
 		return out.Err
 	}
 
-	if j.BackupID == "" {
+	if j.BackupID == "" && !engineSaid(logPath, "service not enabled") {
 		return errors.New("engine finished but reported no backup")
+	}
+
+	if j.BackupID == "" {
+		// The engine exits cleanly without a backup when the account has no
+		// mailbox / OneDrive / site for this service ("service not enabled").
+		j.Summary = "nothing to back up: this account has no " + serviceNoun[p.Service] + " (unlicensed, room or resource account)"
+		m.appendLog(j, logPath, j.Summary)
+
+		return ErrSkipped
 	}
 
 	// The new secret worked: drop the previous one kept for rotation.
@@ -731,16 +758,37 @@ func (m *Manager) discover(ctx context.Context, j *store.Job, logPath string) er
 
 	m.appendLog(j, logPath, "== discovering users, sites and groups in tenant "+t.Name)
 
-	users, err := gc.Users(ctx)
+	// Anything not seen in this run (and listed successfully) is marked gone.
+	start := store.Now()
+	time.Sleep(1100 * time.Millisecond) // last_seen has second resolution
+
+	markGone := func(kind string) {
+		n, err := m.Store.MarkGone(bg, t.ID, kind, start)
+		if err == nil && n > 0 {
+			m.appendLog(j, logPath, fmt.Sprintf("%d %s(s) no longer in the tenant: marked gone, no longer backed up", n, kind))
+		}
+	}
+
+	allUsers, err := gc.Users(ctx)
 	if err != nil {
 		return fmt.Errorf("listing users: %w", err)
 	}
 
-	for _, u := range users {
+	users := allUsers[:0]
+	guests := 0
+
+	for _, u := range allUsers {
+		if strings.EqualFold(u.UserType, "Guest") {
+			guests++
+			continue
+		}
+
+		users = append(users, u)
 		_ = m.Store.UpsertResource(bg, store.Resource{TenantID: t.ID, Kind: "user", GraphID: u.ID, Name: u.DisplayName, Email: firstNonEmpty(u.Mail, u.UPN)})
 	}
 
-	m.appendLog(j, logPath, fmt.Sprintf("found %d users", len(users)))
+	m.appendLog(j, logPath, fmt.Sprintf("found %d users (%d guest accounts skipped)", len(users), guests))
+	markGone("user")
 
 	sites, err := gc.Sites(ctx)
 	if err != nil {
@@ -753,6 +801,10 @@ func (m *Manager) discover(ctx context.Context, j *store.Job, logPath string) er
 
 	m.appendLog(j, logPath, fmt.Sprintf("found %d sites", len(sites)))
 
+	if err == nil {
+		markGone("site")
+	}
+
 	groups, err := gc.Groups(ctx)
 	if err != nil {
 		m.appendLog(j, logPath, "listing groups failed: "+err.Error())
@@ -763,6 +815,10 @@ func (m *Manager) discover(ctx context.Context, j *store.Job, logPath string) er
 	}
 
 	m.appendLog(j, logPath, fmt.Sprintf("found %d Microsoft 365 groups", len(groups)))
+
+	if err == nil {
+		markGone("group")
+	}
 
 	j.Summary = fmt.Sprintf("%d users, %d sites, %d groups", len(users), len(sites), len(groups))
 	j.Items = int64(len(users) + len(sites) + len(groups))

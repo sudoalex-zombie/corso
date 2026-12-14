@@ -59,3 +59,38 @@ func TestPanickingJobFails(t *testing.T) {
 		t.Fatalf("panic not written to the job log: %q", b)
 	}
 }
+
+func TestGoneResourcesLeaveAllPolicies(t *testing.T) {
+	dir := t.TempDir()
+
+	st, err := store.Open(dir + "/t.db")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	ctx := context.Background()
+	tid, _ := st.SaveTenant(ctx, store.Tenant{Name: "t", AzureTenant: "a", ClientID: "c"})
+	rid, _ := st.SaveRepo(ctx, store.Repo{TenantID: tid, Name: "r", Kind: "filesystem", Path: dir})
+
+	_ = st.UpsertResource(ctx, store.Resource{TenantID: tid, Kind: "user", GraphID: "a", Name: "A"})
+	_ = st.UpsertResource(ctx, store.Resource{TenantID: tid, Kind: "user", GraphID: "b", Name: "B"})
+
+	// Simulate a later discovery that only saw A.
+	_, _ = st.DB.ExecContext(ctx, `UPDATE resources SET last_seen = '2000-01-01T00:00:00Z' WHERE graph_id = 'b'`)
+
+	if _, err := st.MarkGone(ctx, tid, "user", "2001-01-01T00:00:00Z"); err != nil {
+		t.Fatal(err)
+	}
+
+	_ = st.UpsertResource(ctx, store.Resource{TenantID: tid, Kind: "user", GraphID: "a", Name: "A"}) // seen again clears gone
+
+	rs, err := PolicyResources(ctx, st, store.Policy{RepoID: rid, Service: "exchange", Mode: "all"})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if len(rs) != 1 || rs[0].GraphID != "a" {
+		t.Fatalf("want only A, got %+v", rs)
+	}
+}
