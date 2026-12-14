@@ -22,7 +22,7 @@ export function Jobs() {
         </select>
         <select value={kind} onChange={(e) => setKind(e.target.value)}>
           <option value="">Any kind</option>
-          {['backup', 'maintenance', 'discovery', 'repo-init', 'repo-connect', 'list-backups', 'delete-backup'].map((s) => <option key={s}>{s}</option>)}
+          {['backup', 'export', 'maintenance', 'discovery', 'repo-init', 'repo-connect', 'list-backups', 'delete-backup'].map((s) => <option key={s}>{s}</option>)}
         </select>
         {policy && <Link to="/jobs">Clear policy filter</Link>}
       </div>
@@ -90,6 +90,9 @@ export function JobDetail({ id }: { id: number }) {
               <button disabled={busy} onClick={() => run(() => post(`/jobs/${id}/pin`, { pinned: !j.pinned })).then(reload)}>
                 {j.pinned ? 'Unpin log' : 'Pin log (keep past rotation)'}
               </button>
+            )}
+            {j.kind === 'export' && j.state === 'succeeded' && (
+              <a className="button primary-link" href={`/api/v1/jobs/${id}/export`}>Download export</a>
             )}
             <a className="button" href={`/api/v1/jobs/${id}/log?download=1`}>Download log</a>
             <a className="button" href={`/api/v1/jobs/${id}/log?engine=1&download=1`}>Engine detail log</a>

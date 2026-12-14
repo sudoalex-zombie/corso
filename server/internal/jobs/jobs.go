@@ -32,13 +32,17 @@ const (
 	KindDiscovery    = "discovery"
 	KindListBackups  = "list-backups"
 	KindDeleteBackup = "delete-backup"
+	KindExport       = "export"
 )
 
 // repoKinds need exclusive or shared access to a repo.
 var repoKinds = map[string]bool{
 	KindBackup: true, KindMaintenance: true, KindRepoInit: true, KindRepoConnect: true,
-	KindListBackups: true, KindDeleteBackup: true,
+	KindListBackups: true, KindDeleteBackup: true, KindExport: true,
 }
+
+// sharedKinds can run alongside each other on one repo; the rest need it alone.
+var sharedKinds = map[string]bool{KindBackup: true, KindListBackups: true, KindExport: true}
 
 // Manager owns the queue and the running jobs.
 type Manager struct {
@@ -161,7 +165,7 @@ func (m *Manager) dispatch(ctx context.Context) {
 
 		if repoKinds[j.Kind] && j.RepoID != nil {
 			rid := *j.RepoID
-			excl := j.Kind != KindBackup && j.Kind != KindListBackups
+			excl := !sharedKinds[j.Kind]
 
 			switch {
 			case m.repoExcl[rid]:
@@ -207,7 +211,7 @@ func (m *Manager) release(j store.Job) {
 			delete(m.repoBusy, rid)
 		}
 
-		if j.Kind != KindBackup && j.Kind != KindListBackups {
+		if !sharedKinds[j.Kind] {
 			delete(m.repoExcl, rid)
 		}
 	}
@@ -326,6 +330,53 @@ func (m *Manager) execute(ctx context.Context, j store.Job) {
 	}
 
 	m.Log.Info("job finished", "job", j.ID, "kind", j.Kind, "state", j.State, "label", j.Label)
+}
+
+// ExportDir is where an export job writes its files.
+func (m *Manager) ExportDir(jobID int64) string {
+	return filepath.Join(m.Cfg.ExportsDir(), "job-"+strconv.FormatInt(jobID, 10))
+}
+
+// export writes one backup to files on the server (as a zip) for download.
+func (m *Manager) export(ctx context.Context, j *store.Job, t store.Tenant, r store.Repo, logPath string) error {
+	v, _ := m.extra.LoadAndDelete(j.ID)
+	arg, _ := v.(string) // "service:backupID"
+
+	svc, id, ok := strings.Cut(arg, ":")
+	if !ok {
+		return errors.New("missing backup to export (exports can't be retried after a restart; start it again)")
+	}
+
+	if err := m.ensureConnected(ctx, j, t, r, logPath); err != nil {
+		return err
+	}
+
+	dir := m.ExportDir(j.ID)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+
+	res := m.Engine.Run(ctx, m.engineReq(j, t, r, logPath, []string{"export", svc, dir, "--backup", id, "--archive"}, false))
+	if res.Err != nil {
+		_ = os.RemoveAll(dir)
+		return res.Err
+	}
+
+	var size int64
+
+	_ = filepath.Walk(dir, func(_ string, fi os.FileInfo, err error) error {
+		if err == nil && !fi.IsDir() {
+			size += fi.Size()
+		}
+
+		return nil
+	})
+
+	j.BackupID, j.Bytes = id, size
+	j.Summary = fmt.Sprintf("export ready: %s (%s)", svc, HumanBytes(size))
+	m.appendLog(j, logPath, "export written to "+dir)
+
+	return nil
 }
 
 // engineSaid reports whether the job's engine detail log contains text.
@@ -450,6 +501,9 @@ func (m *Manager) runKind(ctx context.Context, j *store.Job, logPath string) err
 		j.Summary = fmt.Sprintf("%d backups in repo", total)
 
 		return nil
+
+	case KindExport:
+		return m.export(ctx, j, t, r, logPath)
 
 	case KindDeleteBackup:
 		if err := m.ensureConnected(ctx, j, t, r, logPath); err != nil {

@@ -106,6 +106,8 @@ func (s *Server) Router() http.Handler {
 
 			r.Get("/backups", s.handleBackups)
 			r.With(s.requireRole("admin")).Delete("/repos/{id}/backups/{backupId}", s.handleDeleteBackup)
+			r.With(s.requireRole("operator")).Post("/repos/{id}/backups/{backupId}/export", s.handleExportBackup)
+			r.Get("/jobs/{id}/export", s.handleDownloadExport)
 
 			r.Get("/settings", s.handleSettings)
 			r.With(s.requireRole("admin")).Put("/settings/general", s.handleSaveGeneral)

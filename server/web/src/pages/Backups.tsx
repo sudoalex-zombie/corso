@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { del, get, bytes, when, type Backup, type Repo } from '../api'
+import { del, get, post, bytes, when, type Backup, type Repo } from '../api'
 import { Badge, Confirm, Empty, ErrorBox, Page, can, navigate, useAction, useLoad, useMe } from '../ui'
 
 export function Backups() {
@@ -14,8 +14,8 @@ export function Backups() {
   return (
     <Page title="Backups">
       <p className="muted">
-        Every backup in each repository's index. Restores and the "restore and export" flow arrive in the next milestone. For now, use{' '}
-        <code>librearca-engine restore</code> or <code>export</code> on the server.
+        Type a mailbox, user or site to find its backups, newest first. <strong>Download</strong> exports that backup to a zip you can
+        save. Large exports can take a while; you can watch progress on the job page. Exports are kept on the server for 7 days.
       </p>
       <div className="row filters">
         <select value={repo} onChange={(e) => setRepo(Number(e.target.value))}>
@@ -52,7 +52,21 @@ export function Backups() {
                 <td>{b.items}</td>
                 <td>{bytes(b.bytes)}</td>
                 <td><code className="small">{b.backupId}</code></td>
-                <td>
+                <td className="nowrap">
+                  {can(user, 'operator') && (
+                    <button
+                      className="small"
+                      disabled={busy}
+                      onClick={() =>
+                        run(async () => {
+                          const r = await post(`/repos/${b.repoId}/backups/${b.backupId}/export`)
+                          navigate(`/jobs/${r.jobId}`)
+                        }, 'Export started')
+                      }
+                    >
+                      Download
+                    </button>
+                  )}
                   {can(user, 'admin') && (
                     <button className="ghost danger-text small" onClick={() => setRemove(b)}>Delete</button>
                   )}

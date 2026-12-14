@@ -935,8 +935,8 @@ func (s *Store) Backups(ctx context.Context, repoID int64, resource string) ([]B
 	}
 
 	if resource != "" {
-		q += ` AND resource = ?`
-		args = append(args, resource)
+		q += ` AND resource LIKE ?`
+		args = append(args, "%"+resource+"%")
 	}
 
 	q += ` ORDER BY started_at DESC LIMIT 1000`

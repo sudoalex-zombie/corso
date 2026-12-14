@@ -48,6 +48,7 @@ var generalKeys = map[string]string{
 	"secret.warn_days":          "30",
 	"display.name":              "",
 	"engine.fetch_parallelism":  "", // empty = engine default
+	"exports.retention_days":    "7",
 }
 
 type settingsView struct {
@@ -111,7 +112,7 @@ func validateGeneral(k, v string) error {
 		if err != nil || n < 1 || n > 4 {
 			return errors.New("concurrency must be 1 to 4")
 		}
-	case "logs.retention_days", "bundle.keep_local", "bundle.keep_s3", "secret.warn_days":
+	case "logs.retention_days", "exports.retention_days", "bundle.keep_local", "bundle.keep_s3", "secret.warn_days":
 		n, err := strconv.Atoi(v)
 		if err != nil || n < 1 || n > 3650 {
 			return fmt.Errorf("%s must be a number from 1 to 3650", k)

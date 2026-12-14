@@ -60,6 +60,7 @@ const generalFields: { key: string; label: string; hint: string }[] = [
   { key: 'jobs.concurrency_per_repo', label: 'Backups at once per repository', hint: '1 to 4. More is faster but uses more memory and Graph quota.' },
   { key: 'engine.fetch_parallelism', label: 'Fetch parallelism', hint: 'Passed to the engine as --fetch-parallelism. Leave empty for the default; lower it if Microsoft throttles you.' },
   { key: 'logs.retention_days', label: 'Keep job logs for (days)', hint: 'Pinned logs are kept forever.' },
+  { key: 'exports.retention_days', label: 'Keep downloads (exports) on the server for (days)', hint: '' },
   { key: 'schedule.maintenance', label: 'Repository maintenance schedule', hint: 'Cron, or off. Frees space from deleted backups.' },
   { key: 'schedule.discovery', label: 'Discovery schedule', hint: 'Finds new users, sites and Teams.' },
   { key: 'schedule.bundle', label: 'Nightly config backup schedule', hint: 'Cron, or off.' },

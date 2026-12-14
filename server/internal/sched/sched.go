@@ -110,6 +110,7 @@ func (s *Scheduler) Reload(ctx context.Context) error {
 	add(s.setting(ctx, "schedule.discovery", DefaultDiscovery), s.discovery)
 	add(s.setting(ctx, "schedule.bundle", DefaultBundle), s.bundle)
 	add("@hourly", s.rotateLogs)
+	add("@hourly", s.pruneExports)
 	add("@hourly", func() { s.Store.PurgeSessions(context.Background()) })
 
 	c.Start()
@@ -228,6 +229,26 @@ func (s *Scheduler) bundle() {
 
 	if err := s.Bundle(context.Background()); err != nil {
 		s.Log.Error("nightly config bundle failed", "err", err)
+	}
+}
+
+// pruneExports deletes export folders older than the retention setting.
+func (s *Scheduler) pruneExports() {
+	ctx := context.Background()
+
+	days, _ := strconv.Atoi(s.setting(ctx, "exports.retention_days", "7"))
+	if days < 1 {
+		days = 7
+	}
+
+	dir := s.Jobs.Cfg.ExportsDir()
+	cutoff := time.Now().AddDate(0, 0, -days)
+
+	ents, _ := os.ReadDir(dir)
+	for _, e := range ents {
+		if fi, err := e.Info(); err == nil && e.IsDir() && fi.ModTime().Before(cutoff) {
+			_ = os.RemoveAll(filepath.Join(dir, e.Name()))
+		}
 	}
 }
 

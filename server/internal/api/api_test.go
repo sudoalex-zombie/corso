@@ -10,6 +10,7 @@ import (
 	"net/http/cookiejar"
 	"net/http/httptest"
 	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -334,6 +335,25 @@ func TestEndToEnd(t *testing.T) {
 
 	if v, _ := srv.Store.Setting(context.Background(), "paused"); v != "1" {
 		t.Fatal("pause not saved")
+	}
+
+	// Export: queue a job for an indexed backup; download refuses until done.
+	_, _ = srv.Store.DB.Exec(`INSERT INTO backups(repo_id, backup_id, service, resource, started_at, status, bytes, items, errors)
+		VALUES(1, 'bk1', 'exchange', 'test@example.com', '2026-01-01T00:00:00Z', 'Completed', 1, 1, 0)`)
+
+	if code, m, _ := c.do("GET", "/backups?resource=test@", nil); code != 200 || m != nil {
+		// list endpoint returns an array; m is nil for arrays
+		t.Fatalf("backups search: %d", code)
+	}
+
+	code, m, raw = c.do("POST", "/repos/1/backups/bk1/export", map[string]any{})
+	if code != 200 || m["jobId"] == nil {
+		t.Fatalf("export: %d %s", code, raw)
+	}
+
+	jid := int64(m["jobId"].(float64))
+	if code, _, _ := c.do("GET", "/jobs/"+strconv.FormatInt(jid, 10)+"/export", nil); code != 400 {
+		t.Fatalf("download before finish: %d", code)
 	}
 
 	if code, m, _ := c.do("GET", "/settings/changes", nil); code != 200 && m == nil {
