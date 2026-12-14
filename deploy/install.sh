@@ -286,7 +286,7 @@ case "$MODE" in
     done
     start_service
     ok "now running $("$BIN/$APP" version)"
-    warn "if the newer version changed the database, restore the config bundle it made before upgrading"
+    warn "if the newer version changed the database, restore a config bundle saved before the upgrade"
     ;;
 
   uninstall)
