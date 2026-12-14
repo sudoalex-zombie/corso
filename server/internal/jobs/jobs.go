@@ -142,7 +142,9 @@ func (m *Manager) concurrency(ctx context.Context) int {
 }
 
 func (m *Manager) dispatch(ctx context.Context) {
-	queued, err := m.Store.Jobs(ctx, store.JobFilter{State: "queued", Limit: 500})
+	// Oldest first, so a big queue drains in order instead of starving the
+	// jobs that were queued first.
+	queued, err := m.Store.Jobs(ctx, store.JobFilter{State: "queued", Limit: 500, Oldest: true})
 	if err != nil {
 		m.Log.Error("listing queued jobs", "err", err)
 		return
@@ -151,10 +153,7 @@ func (m *Manager) dispatch(ctx context.Context) {
 	limit := m.concurrency(ctx)
 	blackout := InBlackout(ctx, m.Store, time.Now())
 
-	// oldest first
-	for i := len(queued) - 1; i >= 0; i-- {
-		j := queued[i]
-
+	for _, j := range queued {
 		if j.Kind == KindBackup && blackout {
 			continue
 		}

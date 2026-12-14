@@ -745,6 +745,8 @@ type JobFilter struct {
 	RepoID   int64
 	Kind     string
 	Limit    int
+	// Oldest returns the oldest jobs first (the dispatcher's order).
+	Oldest bool
 }
 
 func (s *Store) Jobs(ctx context.Context, f JobFilter) ([]Job, error) {
@@ -780,7 +782,12 @@ func (s *Store) Jobs(ctx context.Context, f JobFilter) ([]Job, error) {
 		f.Limit = 200
 	}
 
-	q += ` ORDER BY id DESC LIMIT ?`
+	order := "DESC"
+	if f.Oldest {
+		order = "ASC"
+	}
+
+	q += ` ORDER BY id ` + order + ` LIMIT ?`
 	args = append(args, f.Limit)
 
 	rows, err := s.DB.QueryContext(ctx, q, args...)
@@ -822,6 +829,14 @@ func (s *Store) JobFinished(ctx context.Context, j Job) error {
 func (s *Store) SetJobPinned(ctx context.Context, id int64, pinned bool) error {
 	_, err := s.DB.ExecContext(ctx, `UPDATE jobs SET pinned = ? WHERE id = ?`, pinned, id)
 	return err
+}
+
+// CountJobs counts jobs in a state.
+func (s *Store) CountJobs(ctx context.Context, state string) int {
+	var n int
+	_ = s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM jobs WHERE state = ?`, state).Scan(&n)
+
+	return n
 }
 
 // MarkInterrupted marks jobs left running by a previous process.

@@ -5,6 +5,8 @@ interface Dash {
   health: Health
   running: Job[] | null
   queued: Job[] | null
+  queuedCount: number
+  runningCount: number
   recent: Job[] | null
   backupCount: number
   backupBytes: number
@@ -49,11 +51,11 @@ export function Dashboard() {
 
           <div className="stats">
             <div className="stat">
-              <div className="num">{(data.running || []).length}</div>
+              <div className="num">{data.runningCount}</div>
               <div className="muted">running</div>
             </div>
             <div className="stat">
-              <div className="num">{(data.queued || []).length}</div>
+              <div className="num">{data.queuedCount}</div>
               <div className="muted">queued</div>
             </div>
             <div className="stat">

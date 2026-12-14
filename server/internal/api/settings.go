@@ -983,22 +983,24 @@ func (s *Server) handleDashboard(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 
 	running, _ := s.Store.Jobs(ctx, store.JobFilter{State: "running", Limit: 50})
-	queued, _ := s.Store.Jobs(ctx, store.JobFilter{State: "queued", Limit: 50})
+	queued, _ := s.Store.Jobs(ctx, store.JobFilter{State: "queued", Limit: 50, Oldest: true})
 	recent, _ := s.Store.Jobs(ctx, store.JobFilter{Limit: 15})
 
 	var totalBytes, backups int64
 	_ = s.Store.DB.QueryRowContext(ctx, `SELECT COUNT(*), COALESCE(SUM(bytes),0) FROM backups`).Scan(&backups, &totalBytes)
 
 	writeJSON(w, 200, map[string]any{
-		"health":      s.computeHealth(ctx),
-		"running":     running,
-		"queued":      queued,
-		"recent":      recent,
-		"backupCount": backups,
-		"backupBytes": totalBytes,
-		"uptime":      int(time.Since(s.Started).Seconds()),
-		"version":     product.Version,
-		"blackout":    jobs.InBlackout(ctx, s.Store, time.Now()),
+		"health":       s.computeHealth(ctx),
+		"running":      running,
+		"queued":       queued, // the next 50 to run
+		"queuedCount":  s.Store.CountJobs(ctx, "queued"),
+		"runningCount": s.Store.CountJobs(ctx, "running"),
+		"recent":       recent,
+		"backupCount":  backups,
+		"backupBytes":  totalBytes,
+		"uptime":       int(time.Since(s.Started).Seconds()),
+		"version":      product.Version,
+		"blackout":     jobs.InBlackout(ctx, s.Store, time.Now()),
 	})
 }
 
