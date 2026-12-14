@@ -88,14 +88,36 @@ func (e *Engine) env(r store.Repo, c Creds) []string {
 }
 
 // StorageArgs are the flags that identify a repo's storage.
+// NormalizeEndpoint strips a scheme and trailing slash from an S3 endpoint.
+// plainHTTP is true when the user wrote http://.
+func NormalizeEndpoint(ep string) (host string, plainHTTP bool) {
+	ep = strings.TrimSpace(ep)
+	lower := strings.ToLower(ep)
+
+	switch {
+	case strings.HasPrefix(lower, "http://"):
+		ep, plainHTTP = ep[len("http://"):], true
+	case strings.HasPrefix(lower, "https://"):
+		ep = ep[len("https://"):]
+	}
+
+	return strings.TrimRight(ep, "/"), plainHTTP
+}
+
 func StorageArgs(r store.Repo) []string {
 	if r.Kind == "filesystem" {
 		return []string{"filesystem", "--path", r.Path}
 	}
 
 	a := []string{"s3", "--bucket", r.Bucket}
-	if r.Endpoint != "" {
-		a = append(a, "--endpoint", r.Endpoint)
+
+	ep, plain := NormalizeEndpoint(r.Endpoint)
+	if plain {
+		r.DisableTLS = true
+	}
+
+	if ep != "" {
+		a = append(a, "--endpoint", ep)
 	}
 
 	if r.Prefix != "" {

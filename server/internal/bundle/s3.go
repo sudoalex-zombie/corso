@@ -39,7 +39,12 @@ func (t S3Target) client() (*minio.Client, error) {
 		ep = "s3.amazonaws.com"
 	}
 
-	ep = strings.TrimPrefix(strings.TrimPrefix(ep, "https://"), "http://")
+	secure := !t.DisableTLS
+	if strings.HasPrefix(strings.ToLower(ep), "http://") {
+		secure = false
+	}
+
+	ep = strings.TrimRight(strings.TrimPrefix(strings.TrimPrefix(ep, "https://"), "http://"), "/")
 
 	tr := http.DefaultTransport.(*http.Transport).Clone()
 	if t.SkipVerify {
@@ -48,7 +53,7 @@ func (t S3Target) client() (*minio.Client, error) {
 
 	return minio.New(ep, &minio.Options{
 		Creds:     credentials.NewStaticV4(t.AccessKey, t.SecretKey, ""),
-		Secure:    !t.DisableTLS,
+		Secure:    secure,
 		Region:    t.Region,
 		Transport: tr,
 	})

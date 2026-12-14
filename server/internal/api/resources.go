@@ -432,12 +432,20 @@ func (s *Server) handleSaveRepo(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Accept "http://host:9000" as typed: keep the bare host and set plain HTTP.
+	if ep, plain := engine.NormalizeEndpoint(req.Endpoint); plain {
+		req.Endpoint, req.DisableTLS = ep, true
+	} else {
+		req.Endpoint = ep
+	}
+
 	storageChanged := !creating && (rp.Kind != req.Kind || rp.Endpoint != req.Endpoint || rp.Bucket != req.Bucket ||
 		rp.Prefix != req.Prefix || rp.Region != req.Region || rp.DisableTLS != req.DisableTLS ||
 		rp.SkipVerify != req.SkipVerify || rp.Path != req.Path || req.AccessKey != "" || req.SecretKey != "")
 
 	rp.TenantID, rp.Name, rp.Kind = req.TenantID, strings.TrimSpace(req.Name), req.Kind
 	rp.Endpoint, rp.Bucket, rp.Prefix, rp.Region = strings.TrimSpace(req.Endpoint), strings.TrimSpace(req.Bucket), strings.TrimSpace(req.Prefix), strings.TrimSpace(req.Region)
+
 	rp.DisableTLS, rp.SkipVerify, rp.Path, rp.Archive = req.DisableTLS, req.SkipVerify, strings.TrimSpace(req.Path), req.Archive
 
 	if req.MaintUser != "" {
