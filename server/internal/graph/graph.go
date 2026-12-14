@@ -22,23 +22,68 @@ var (
 	GraphBase = "https://graph.microsoft.com/v1.0"
 )
 
-// RequiredRoles are the application permissions the engine needs
-// (from the upstream Corso setup docs).
-var RequiredRoles = []string{
-	"Calendars.ReadWrite",
-	"ChannelMessage.Read.All",
-	"ChannelSettings.Read.All",
-	"Chat.Read.All",
-	"Contacts.ReadWrite",
-	"Directory.Read.All",
-	"Files.ReadWrite.All",
-	"MailboxSettings.Read",
-	"Mail.ReadWrite",
-	"Member.Read.Hidden",
-	"Sites.FullControl.All",
-	"TeamMember.Read.All",
-	"TeamSettings.Read.All",
-	"User.Read.All",
+// Application permissions. Backup and export only read, so a read-only app
+// registration works; restoring into the tenant needs the write set.
+var (
+	// RequiredRoles are needed for mail, calendar, contact, OneDrive and
+	// SharePoint backups.
+	RequiredRoles = []string{
+		"Mail.Read",
+		"MailboxSettings.Read",
+		"Calendars.Read",
+		"Contacts.Read",
+		"Files.Read.All",
+		"Sites.Read.All",
+		"User.Read.All",
+		"Directory.Read.All",
+	}
+	// TeamsRoles are needed only for Groups and Teams backups.
+	TeamsRoles = []string{
+		"Group.Read.All",
+		"ChannelMessage.Read.All",
+		"ChannelSettings.Read.All",
+		"TeamMember.Read.All",
+		"TeamSettings.Read.All",
+		"Member.Read.Hidden",
+	}
+	// RestoreRoles are needed only to restore back into the tenant.
+	RestoreRoles = []string{
+		"Mail.ReadWrite",
+		"Calendars.ReadWrite",
+		"Contacts.ReadWrite",
+		"Files.ReadWrite.All",
+		"Sites.FullControl.All",
+	}
+)
+
+// implies lists stronger permissions that also grant a read permission.
+var implies = map[string][]string{
+	"Mail.Read":           {"Mail.ReadWrite"},
+	"Calendars.Read":      {"Calendars.ReadWrite"},
+	"Contacts.Read":       {"Contacts.ReadWrite"},
+	"Files.Read.All":      {"Files.ReadWrite.All"},
+	"Sites.Read.All":      {"Sites.ReadWrite.All", "Sites.Manage.All", "Sites.FullControl.All"},
+	"Sites.ReadWrite.All": {"Sites.Manage.All", "Sites.FullControl.All"},
+	"Group.Read.All":      {"Group.ReadWrite.All"},
+	"Directory.Read.All":  {"Directory.ReadWrite.All"},
+	"User.Read.All":       {"User.ReadWrite.All", "Directory.Read.All", "Directory.ReadWrite.All"},
+}
+
+func missing(have map[string]bool, want []string) []string {
+	var out []string
+
+	for _, r := range want {
+		ok := have[r]
+		for _, alt := range implies[r] {
+			ok = ok || have[alt]
+		}
+
+		if !ok {
+			out = append(out, r)
+		}
+	}
+
+	return out
 }
 
 type Client struct {
@@ -213,7 +258,9 @@ type TestResult struct {
 	OK           bool     `json:"ok"`
 	Message      string   `json:"message"`
 	Roles        []string `json:"roles"`
-	MissingRoles []string `json:"missingRoles"`
+	MissingRoles []string `json:"missingRoles"` // needed for backups
+	MissingTeams []string `json:"missingTeams"` // needed for Groups/Teams backups
+	ReadOnly     bool     `json:"readOnly"`     // no write permissions: restore to tenant unavailable
 	SampleUser   string   `json:"sampleUser"`
 }
 
@@ -230,11 +277,9 @@ func (c *Client) Test(ctx context.Context) TestResult {
 		have[r] = true
 	}
 
-	for _, r := range RequiredRoles {
-		if !have[r] {
-			res.MissingRoles = append(res.MissingRoles, r)
-		}
-	}
+	res.MissingRoles = missing(have, RequiredRoles)
+	res.MissingTeams = missing(have, TeamsRoles)
+	res.ReadOnly = len(missing(have, RestoreRoles)) > 0
 
 	var p page[User]
 	if err := c.get(ctx, GraphBase+"/users?$top=1&$select=id,displayName,userPrincipalName", &p); err != nil {
@@ -250,7 +295,11 @@ func (c *Client) Test(ctx context.Context) TestResult {
 	res.Message = "signed in and read users"
 
 	if len(res.MissingRoles) > 0 {
-		res.Message += fmt.Sprintf("; %d recommended permission(s) not granted", len(res.MissingRoles))
+		res.Message += fmt.Sprintf("; %d permission(s) needed for backups are missing", len(res.MissingRoles))
+	}
+
+	if res.ReadOnly {
+		res.Message += "; read-only app: backups and export to files work, restore into the tenant is off"
 	}
 
 	return res

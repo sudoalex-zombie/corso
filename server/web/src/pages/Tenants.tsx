@@ -93,7 +93,7 @@ function TenantForm({ tenant, onClose, onSaved }: { tenant: Tenant | null; onClo
   const [test, setTest] = useState<any>(null)
   const { busy, run } = useAction()
   const set = (k: string, v: any) => setF({ ...f, [k]: v })
-  const { data: perms } = useLoad(() => get<{ required: string[] }>('/permissions'))
+  const { data: perms } = useLoad(() => get<{ required: string[]; teams: string[]; restore: string[] }>('/permissions'))
 
   return (
     <Modal title={tenant ? `Edit ${tenant.name}` : 'Add tenant'} onClose={onClose}>
@@ -126,13 +126,20 @@ function TenantForm({ tenant, onClose, onSaved }: { tenant: Tenant | null; onClo
         {test && (
           <div className={test.ok ? 'ok-box' : 'error-box'}>
             <div>{test.message}</div>
-            {test.missingRoles?.length > 0 && <div>Missing application permissions: {test.missingRoles.join(', ')}</div>}
+            {test.missingRoles?.length > 0 && <div>Missing for backups: {test.missingRoles.join(', ')}</div>}
+            {test.ok && test.missingTeams?.length > 0 && <div className="muted">Groups and Teams backups also need: {test.missingTeams.join(', ')}</div>}
+            {test.ok && test.readOnly && <div className="muted">Read-only app: backups and export to files work. Restoring into the tenant stays off.</div>}
           </div>
         )}
 
         <details>
           <summary className="muted">Required Microsoft Graph application permissions</summary>
-          <p className="small muted">{perms?.required.join(', ')}. Grant admin consent after adding them.</p>
+          <div className="small muted stack">
+            <div><strong>Backups and export (read-only is enough):</strong> {perms?.required.join(', ')}</div>
+            <div><strong>Also for Groups and Teams:</strong> {perms?.teams.join(', ')}</div>
+            <div><strong>Only to restore into the tenant (optional):</strong> {perms?.restore.join(', ')}</div>
+            <div>Grant admin consent after adding them.</div>
+          </div>
         </details>
 
         <div className="row end">

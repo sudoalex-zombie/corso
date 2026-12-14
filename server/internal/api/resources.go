@@ -248,7 +248,7 @@ func (s *Server) handleTestTenant(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) handlePermissions(w http.ResponseWriter, _ *http.Request) {
-	writeJSON(w, 200, map[string]any{"required": graph.RequiredRoles})
+	writeJSON(w, 200, map[string]any{"required": graph.RequiredRoles, "teams": graph.TeamsRoles, "restore": graph.RestoreRoles})
 }
 
 func (s *Server) handleDiscover(w http.ResponseWriter, r *http.Request) {
